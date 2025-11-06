@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resto aken - Login & Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        /* General Styling */
+       Styling */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf9 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Login Page Styling */
+.login-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.login-container {
+    background-color: rgba(255, 255, 255, 0.95);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.login-container:hover {
+    transform: translateY(-5px);
+}
+
+.login-card h2 {
+    margin-bottom: 30px;
+    color: #333;
+    font-size: 28px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    border: 1px solid #ddd;
+    border-radius: 50px;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+}
+
+.input-group:focus-within {
+    border-color: #1890ff;
+    box-shadow: 0 0 0 3px rgba(24, 144, 255, 0.2);
+    background: rgba(255, 255, 255, 1);
+}
+
+.input-group i {
+    color: #888;
+    margin-right: 15px;
+    font-size: 18px;
+}
+
+.input-group input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+    font-size: 16px;
+    background: transparent;
+}
+
+.login-button {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, #1890ff, #40a9ff);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 15px rgba(24, 144, 255, 0.3);
+}
+
+.login-button:hover {
+    background: linear-gradient(135deg, #40a9ff, #1890ff);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(24, 144, 255, 0.4);
+}
+
+.message {
+    margin-top: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.message.success {
+    color: #52c41a;
+    background-color: rgba(82, 196, 26, 0.1);
+}
+
+.message.error {
+    color: #f5222d;
+    background-color: rgba(245, 34, 45, 0.1);
+}
+
+/* Dashboard Styling */
+.dashboard-container {
+    display: none;
+    width: 100%;
+    height: 100vh;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #2c3e50, #1a2a3a);
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100%;
+    overflow-y: auto;
+    transition: width 0.3s ease;
+    z-index: 1000;
+}
+
+.sidebar.collapsed {
+    width: 70px;
+}
+
+.sidebar .logo {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 20px;
+    overflow: hidden;
+}
+
+.sidebar .logo img {
+    margin-right: 15px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.sidebar .logo span {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #fff;
+    transition: opacity 0.3s ease, width 0.3s ease;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar.collapsed .logo span {
+    display: none;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 5px;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.sidebar-nav .nav-item.active a {
+    background-color: rgba(24, 144, 255, 0.2);
+    color: #1890ff;
+    border-left-color: #1890ff;
+    font-weight: bold;
+}
+
+.sidebar-nav a i {
+    margin-right: 15px;
+    font-size: 1.2em;
+    transition: margin-right 0.3s ease;
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar.collapsed .sidebar-nav a {
+    justify-content: center;
+    padding: 15px 20px;
+}
+
+.sidebar.collapsed .sidebar-nav a i {
+    margin-right: 0;
+}
+
+.sidebar.collapsed .sidebar-nav a span {
+    display: none;
+}
+
+.sidebar-nav .nav-item.logout a {
+    margin-top: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    color: #ff6b6b;
+}
+
+.sidebar.collapsed .nav-item.logout a {
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    margin-left: 250px;
+    padding: 0;
+    transition: margin-left 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.main-content.full-width {
+    margin-left: 70px;
+}
+
+/* Navbar (Header) */
+.navbar {
+    background-color: #fff;
+    padding: 15px 30px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #eee;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-left .menu-toggle {
+    font-size: 1.5em;
+    margin-right: 20px;
+    cursor: pointer;
+    color: #555;
+    transition: color 0.3s ease;
+}
+
+.navbar-left .menu-toggle:hover {
+    color: #1890ff;
+}
+
+.navbar-left h2 {
+    margin: 0;
+    font-size: 1.4em;
+    color: #333;
+    font-weight: 600;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar-right i {
+    font-size: 1.3em;
+    color: #555;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.navbar-right i:hover {
+    color: #1890ff;
+}
+
+.navbar-right .user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 20px;
+    border-left: 1px solid #eee;
+}
+
+.navbar-right .user-profile img {
+    border-radius: 50%;
+    border: 2px solid #eee;
+}
+
+.navbar-right .user-profile span {
+    font-size: 0.95em;
+    color: #555;
+    font-weight: 500;
+}
+
+/* Dashboard Body Content */
+.dashboard-body {
+    padding: 30px;
+}
+
+/* Stats Cards */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+}
+
+.stat-card i {
+    font-size: 2.8em;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.stat-card:nth-child(1) i { 
+    color: #1890ff; 
+    background: rgba(24, 144, 255, 0.1);
+}
+.stat-card:nth-child(2) i { 
+    color: #52c41a; 
+    background: rgba(82, 196, 26, 0.1);
+}
+.stat-card:nth-child(3) i { 
+    color: #faad14; 
+    background: rgba(250, 173, 20, 0.1);
+}
+.stat-card:nth-child(4) i { 
+    color: #f5222d; 
+    background: rgba(245, 34, 45, 0.1);
+}
+
+.stat-card h3 {
+    margin: 0;
+    font-size: 2em;
+    color: #333;
+    font-weight: 700;
+}
+
+.stat-card p {
+    margin: 8px 0 0;
+    color: #777;
+    font-size: 0.95em;
+    font-weight: 500;
+}
+
+/* Content Sections (Menu Terlaris & Pesanan Terakhir) */
+.content-sections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+.menu-terlaris, .pesanan-terakhir, .new-orders {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+    margin-top: 20px;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.section-header h3 {
+    margin: 0;
+    font-size: 1.2em;
+    color: #333;
+    font-weight: 600;
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, #f0f2f5, #e4e6eb);
+    color: #555;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #e4e6eb, #d8dadf);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.item-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.item-list li {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    transition: all 0.3s ease;
+}
+
+.item-list li:hover {
+    background-color: rgba(24, 144, 255, 0.03);
+    padding-left: 10px;
+}
+
+.item-list li:last-child {
+    border-bottom: none;
+}
+
+.item-list li img {
+    width: 60px;
+    height: 60px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-right: 15px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+}
+
+.item-list li .user-avatar {
+    font-size: 2.5em;
+    color: #cfd8dc;
+    margin-right: 15px;
+}
+
+.item-list .item-details {
+    flex-grow: 1;
+}
+
+.item-list .item-details h4 {
+    margin: 0;
+    font-size: 1.1em;
+    color: #333;
+    font-weight: 600;
+}
+
+.item-list .item-details p {
+    margin: 5px 0 0;
+    font-size: 0.85em;
+    color: #777;
+}
+
+.item-list .item-details span {
+    display: block;
+    margin-top: 5px;
+    font-size: 0.8em;
+    color: #1890ff;
+    font-weight: 500;
+}
+
+.item-list .order-price {
+    font-weight: bold;
+    color: #333;
+    font-size: 1em;
+}
+
+/* New Orders Section */
+.orders-table-container {
+    overflow-x: auto;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.new-orders table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.new-orders thead th {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    color: #495057;
+    text-align: left;
+    padding: 15px;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.new-orders tbody td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    vertical-align: middle;
+    font-size: 0.9em;
+}
+
+.new-orders tbody tr:hover {
+    background-color: rgba(24, 144, 255, 0.03);
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    color: #fff;
+    display: inline-block;
+}
+
+.status-pending {
+    background-color: #faad14;
+}
+
+.status-accepted {
+    background-color: #52c41a;
+}
+
+.status-rejected {
+    background-color: #f5222d;
+}
+
+/* Action Buttons */
+.order-actions .btn-action {
+    background: none;
+    border: 1px solid #ddd;
+    color: #777;
+    padding: 8px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+    margin-right: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.order-actions .btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-action.view:hover {
+    color: #1890ff;
+    border-color: #1890ff;
+    background: rgba(24, 144, 255, 0.1);
+}
+.btn-action.accept:hover {
+    color: #52c41a;
+    border-color: #52c41a;
+    background: rgba(82, 196, 26, 0.1);
+}
+.btn-action.reject:hover {
+    color: #f5222d;
+    border-color: #f5222d;
+    background: rgba(245, 34, 45, 0.1);
+}
+.btn-action.delete:hover {
+    color: #f5222d;
+    border-color: #f5222d;
+    background: rgba(245, 34, 45, 0.1);
+}
+
+/* Tombol Beli */
+.btn-beli {
+    background: linear-gradient(135deg, #1890ff, #40a9ff);
+    color: #fff;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    box-shadow: 0 3px 8px rgba(24, 144, 255, 0.3);
+    margin-left: auto;
+}
+
+.btn-beli:hover {
+    background: linear-gradient(135deg, #40a9ff, #1890ff);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(24, 144, 255, 0.4);
+}
+
+/* Responsiveness */
+@media (max-width: 992px) {
+    .content-sections {
+        grid-template-columns: 1fr;
+    }
+    .sidebar {
+        width: 200px;
+    }
+    .main-content {
+        margin-left: 200px;
+    }
+    .navbar-left h2 {
+        font-size: 1.1em;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 70px;
+    }
+    .sidebar .logo span { display: none; }
+    .sidebar-nav a { justify-content: center; }
+    .sidebar-nav a i { margin-right: 0; }
+    .sidebar-nav .nav-item.logout { margin-top: 10px; padding-top: 10px;}
+
+    .main-content {
+        margin-left: 70px;
+    }
+    .navbar {
+        padding: 10px 15px;
+    }
+    .navbar-left .menu-toggle {
+        margin-right: 10px;
+    }
+    .navbar-right .user-profile span {
+        display: none;
+    }
+    .navbar-right .user-profile img {
+        margin-left: 10px;
+    }
+    .dashboard-body {
+        padding: 15px;
+    }
+    .stats-cards {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+    }
+    .stat-card {
+        padding: 15px;
+    }
+    .stat-card i {
+        font-size: 2.2em;
+        padding: 10px;
+    }
+    .stat-card h3 {
+        font-size: 1.6em;
+    }
+    .new-orders thead {
+        display: none;
+    }
+    .new-orders table, .new-orders tbody, .new-orders tr, .new-orders td {
+        display: block;
+        width: 100%;
+    }
+    .new-orders tr {
+        margin-bottom: 15px;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 15px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+    .new-orders td {
+        border: none;
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+    .new-orders td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 10px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: 600;
+        color: #777;
+    }
+    .order-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 10px;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-card">
+                <h2>Login</h2>
+                <form id="loginForm">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="login-button">Login</button>
+                    <p id="message" class="message"></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-container" id="dashboardContainer">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="kuda.jpg" width="50" height="25" alt="Logo Resto aken">
+                <span>Resto aken</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active"><a href="#"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                    <li class="nav-item"><a href="#"><i class="fas fa-chart-line"></i> <span>Monitoring Restoran</span></a></li>
+                    <li class="nav-item"><a href="#"><i class="fas fa-clipboard-list"></i> <span>Pesanan Baru</span></a></li>
+                    <li class="nav-item"><a href="#"><i class="fas fa-utensils"></i> <span>Pesanan Resto</span></a></li>
+                    <li class="nav-item"><a href="#"><i class="fas fa-truck"></i> <span>Delivery Order</span></a></li>
+                    <li class="nav-item"><a href="#"><i class="fas fa-hand-holding-usd"></i> <span>Pengeluaran</span></a></li>
+                    <li class="nav-item"><a href="#"><i class="fas fa-chart-bar"></i> <span>Laporan & Statistik</span></a></li>
+                    <li class="nav-item"><a href="#"><i class="fas fa-cog"></i> <span>Setting Resto</span></a></li>
+                    <li class="nav-item logout"><a href="#" id="logoutButton"><i class="fas fa-sign-out-alt"></i> <span>Log Out</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <div class="main-content">
+            <header class="navbar">
+                <div class="navbar-left">
+                    <i class="fas fa-bars menu-toggle"></i>
+                    <h2>Resto aken - Beranda</h2>
+                </div>
+                <div class="navbar-right">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-envelope"></i>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/30x30" alt="User Avatar">
+                        <span>Hi, admin (admin)*</span>
+                        <i class="fas fa-caret-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <main class="dashboard-body">
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>5</h3>
+                        <p>Pengunjung</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-friends"></i>
+                        <h3>75</h3>
+                        <p>Pelanggan</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-pie"></i>
+                        <h3>78 %</h3>
+                        <p>Rasio Profit</p>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-exchange-alt"></i>
+                        <h3>56</h3>
+                        <p>Transaksi Harian</p>
+                    </div>
+                </div>
+
+                <div class="content-sections">
+                    <div class="menu-terlaris">
+                        <div class="section-header">
+                            <h3>Menu Terlaris</h3>
+                            <button class="btn-secondary">Semua</button>
+                        </div>
+                        <ul class="item-list">
+                            <li>
+                                <img src="Rendang.jpg" alt="Rendang">
+                                <div class="item-details">
+                                    <h4>Rendang </h4>
+                                    <p>Rendang spesial dengan resep asli padang</p>
+                                    <span>Dipesan 89 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="dendeng.jpg" alt="dendeng">
+                                <div class="item-details">
+                                    <h4>Dendeng</h4>
+                                    <p>Dendeng lezat dengan sambel</p>
+                                    <span>Dipesan 17 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Sate kambing.jpg" alt="sate kambing">
+                                <div class="item-details">
+                                    <h4>sate kambing</h4>
+                                    <p>sate kambing</p>
+                                    <span>Dipesan 23 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Ayam Penyet.jpg" alt="Ayam Penyet">
+                                <div class="item-details">
+                                    <h4>Ayam Penyet Spesial</h4>
+                                    <p>Ayam penyet sesuai ukuran besar dengan pilihan bumbu</p>
+                                    <span>Dipesan 8 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Soto ayam (2).jpg" alt="Soto Ayam">
+                                <div class="item-details">
+                                    <h4>Soto Ayam enak</h4>
+                                    <p>seger ayam enak</p>
+                                    <span>Dipesan 15 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="soto daging.jpg" alt="Soto daging">
+                                <div class="item-details">
+                                    <h4>Soto daging enak</h4>
+                                    <p>Kuah daging sedap</p>
+                                    <span>Dipesan 12 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="ayam-pop.jpg" alt="Ayam pop">
+                                <div class="item-details">
+                                    <h4>Ayam pop enak</h4>
+                                    <p>daging sedap</p>
+                                    <span>Dipesan 35 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Mie aceh.jpg" alt="Mie aceh">
+                                <div class="item-details">
+                                    <h4>Mie aceh enak</h4>
+                                    <p>mie sedap</p>
+                                    <span>Dipesan 3 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Nasi uduk.jpg" alt="Nasi uduk">
+                                <div class="item-details">
+                                    <h4>Nasi uduk enak</h4>
+                                    <p>nasi sedap</p>
+                                    <span>Dipesan 49 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Nasi kuning.jpg" alt="Nasi kuning">
+                                <div class="item-details">
+                                    <h4>Nasi kuning enak</h4>
+                                    <p>nasi sedap</p>
+                                    <span>Dipesan 29 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Rawon.jpg" alt="Rawon">
+                                <div class="item-details">
+                                    <h4>Rawon enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 26 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Tunjang.jpg" alt="Tunjang">
+                                <div class="item-details">
+                                    <h4>Tunjang enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 0 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Soto lamongan.jpg" alt="Soto lamongan">
+                                <div class="item-details">
+                                    <h4>Soto lamongan enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 23 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Mie Bangka.jpg" alt="Mie Bangka">
+                                <div class="item-details">
+                                    <h4>Mie Bangka enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 13 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Karedok.jpg" alt="Karedok">
+                                <div class="item-details">
+                                    <h4>Karedok enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 56 kali</span>
+                                </div>
+                            </li>
+                             <li>
+                                <img src="Martabak telur.jpg" alt="martabak telur">
+                                <div class="item-details">
+                                    <h4>Martabak</h4>
+                                    <p>tebel</p>
+                                    <span>Dipesan 36 kali</span>
+                                </div>
+                            </li>
+                             <li>
+                                <img src="Martabak manis.jpg" alt="Martabak manis">
+                                <div class="item-details">
+                                    <h4>Martabak manis</h4>
+                                    <p>manis</p>
+                                    <span>Dipesan 4 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Gudeg.jpg" alt="Gudeg">
+                                <div class="item-details">
+                                    <h4>Gudeg enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 19 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Gulai patin.jpg" alt="Gulai patin">
+                                <div class="item-details">
+                                    <h4>Gulai patin enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 69 kali</span>
+                                </div>
+                            </li>
+                             <li>
+                                <img src="Papeda ikan kuah kuning.jpg" alt="Papeda ikan kuah kuning">
+                                <div class="item-details">
+                                    <h4>Papeda ikan kuah kuning enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 79 kali</span>
+                                </div>
+                            </li>
+                             <li>
+                                <img src="Ayam taliwang.jpg" alt="Ayam taliwang">
+                                <div class="item-details">
+                                    <h4>Ayam taliwang enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 6 kali</span>
+                                </div>
+                            </li>
+                             <li>
+                                <img src="Ayam betutu.jpg" alt="Ayam betutu">
+                                <div class="item-details">
+                                    <h4>Ayam betutu enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 8 kali</span>
+                                </div>
+                            </li>
+                             <li>
+                                <img src="Coto makassar.jpg" alt="Coto makassar">
+                                <div class="item-details">
+                                    <h4>Coto makassar enak</h4>
+                                    <p>Kuah sedap</p>
+                                    <span>Dipesan 13 kali</span>
+                                </div>
+                            </li>
+                             <li>
+                                <img src="Nasi goreng.jpg" alt="NAsi goreng">
+                                <div class="item-details">
+                                    <h4>Nasi goreng</h4>
+                                    <p>Nasi sedap</p>
+                                    <span>Dipesan 52 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Air mineral.jpg" alt="Air mineral">
+                                <div class="item-details">
+                                    <h4>Air mineral</h4>
+                                    <p>Seger</p>
+                                    <span>Dipesan 98 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Jus jeruk dingin.jpg" alt="Jus jeruk">
+                                <div class="item-details">
+                                    <h4>Jus jeruk</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 95 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Jus jeruk hangat.jpg" alt="Jus jeruk hangat">
+                                <div class="item-details">
+                                    <h4>Jus jeruk</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 54 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Teh hangat.png" alt="Teh hangat">
+                                <div class="item-details">
+                                    <h4>Teh hangat</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 19 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Teh manis dingin.jpg" alt="Teh manis dingin">
+                                <div class="item-details">
+                                    <h4>Teh manis dingin</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 29 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Teh.jpg" alt="Teh">
+                                <div class="item-details">
+                                    <h4>Teh</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 31 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="S tee.jpg" alt="S tee">
+                                <div class="item-details">
+                                    <h4>S tee</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 46 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Teh botol.jpg" alt="Teh botol">
+                                <div class="item-details">
+                                    <h4>Teh botol</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 9 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Jus tomat.jpg" alt="Jus tomat">
+                                <div class="item-details">
+                                    <h4>Jus tomat</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 1 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Jus alpukat.jpg" alt="Jus alpukat">
+                                <div class="item-details">
+                                    <h4>Jus alpukat</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 8 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Jus strawberry.jpg" alt="Jus strawberry">
+                                <div class="item-details">
+                                    <h4>Jus strawberry</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 89 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Jus strawberry susu.jpg" alt="Jus strawberry susu">
+                                <div class="item-details">
+                                    <h4>Jus strawberry susu</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 7 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Jus alpukat coklat.jpg" alt="Jus alpukat coklat">
+                                <div class="item-details">
+                                    <h4>Jus alpukat coklat</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 4 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Jus jambu.jpg" alt="Jus jambu">
+                                <div class="item-details">
+                                    <h4>Jus jambu</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 3 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Susu.jpg" alt="Susu">
+                                <div class="item-details">
+                                    <h4>Susu</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 5 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Susu coklat.jpg" alt="Susu coklat">
+                                <div class="item-details">
+                                    <h4>Susu coklat</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 9 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Lemon tea.jpg" alt="Lemon tea">
+                                <div class="item-details">
+                                    <h4>Lemon tea</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 39 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Coklat hangat.jpg" alt="Coklat hangat">
+                                <div class="item-details">
+                                    <h4>Coklat hangat</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 37 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Soda.jpg" alt="Soda">
+                                <div class="item-details">
+                                    <h4>Soda</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 666 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Soda cola.png" alt="Soda cola">
+                                <div class="item-details">
+                                    <h4>Soda cola</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 59 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Soda lemon.jpg" alt="Soda lemon">
+                                <div class="item-details">
+                                    <h4>Soda lemon</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 97 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="thai tea.jpg" alt="thai tea">
+                                <div class="item-details">
+                                    <h4>thai tea</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 54 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Es kuwut.jpg" alt="Es kuwut">
+                                <div class="item-details">
+                                    <h4>Es kuwut</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 29 kali</span>
+                                </div>
+                            </li>
+                            <li>
+                                <img src="Cendol.jpg" alt="Cendol">
+                                <div class="item-details">
+                                    <h4>Cendol</h4>
+                                    <p>seger</p>
+                                    <span>Dipesan 19 kali</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+               
+
+                <div class="new-orders">
+                    <div class="section-header">
+                        <h3>Pesanan Baru</h3>
+                        <button class="btn-secondary">Lihat Semua</button>
+                    </div>
+                    <div class="orders-table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No.</th>
+                                    <th>Nama Pelanggan</th>
+                                    <th>Waktu Pesanan</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td data-label="No.">#001</td>
+                                    <td data-label="Nama Pelanggan">Budi Santoso</td>
+                                    <td data-label="Waktu Pesanan">2025-09-11 13:45</td>
+                                    <td data-label="Total" class="order-price">Rp. 125.000</td>
+                                    <td data-label="Status"><span class="status-badge status-pending">Menunggu</span></td>
+                                    <td data-label="Aksi" class="order-actions">
+                                        <button class="btn-action view" title="Lihat Detail"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-action accept" title="Terima Pesanan"><i class="fas fa-check"></i></button>
+                                        <button class="btn-action reject" title="Tolak Pesanan"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-label="No.">#002</td>
+                                    <td data-label="Nama Pelanggan">Siti Fatimah</td>
+                                    <td data-label="Waktu Pesanan">2025-09-11 13:30</td>
+                                    <td data-label="Total" class="order-price">Rp. 89.000</td>
+                                    <td data-label="Status"><span class="status-badge status-pending">Menunggu</span></td>
+                                    <td data-label="Aksi" class="order-actions">
+                                        <button class="btn-action view" title="Lihat Detail"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-action accept" title="Terima Pesanan"><i class="fas fa-check"></i></button>
+                                        <button class="btn-action reject" title="Tolak Pesanan"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td data-label="No.">#003</td>
+                                    <td data-label="Nama Pelanggan">Joko Susilo</td>
+                                    <td data-label="Waktu Pesanan">2025-09-11 13:20</td>
+                                    <td data-label="Total" class="order-price">Rp. 210.500</td>
+                                    <td data-label="Status"><span class="status-badge status-pending">Menunggu</span></td>
+                                    <td data-label="Aksi" class="order-actions">
+                                        <button class="btn-action view" title="Lihat Detail"><i class="fas fa-eye"></i></button>
+                                        <button class="btn-action accept" title="Terima Pesanan"><i class="fas fa-check"></i></button>
+                                        <button class="btn-action reject" title="Tolak Pesanan"><i class="fas fa-times"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+       
+    document.addEventListener('DOMContentLoaded', function() {
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const message = document.getElementById('message');
+        const loginPage = document.getElementById('loginPage');
+        const dashboardContainer = document.getElementById('dashboardContainer');
+
+        // Sidebar and logout elements
+        const logoutButton = document.getElementById('logoutButton');
+        const menuToggle = document.querySelector('.menu-toggle');
+        const sidebar = document.querySelector('.sidebar');
+        const mainContent = document.querySelector('.main-content');
+
+        const correctUsername = 'A';
+        const correctPassword = '123';
+
+        loginForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const enteredUsername = usernameInput.value;
+            const enteredPassword = passwordInput.value;
+
+            if (enteredUsername === correctUsername && enteredPassword === correctPassword) {
+                message.textContent = 'Login Berhasil! Mengalihkan ke dashboard...';
+                message.className = 'message success';
+                setTimeout(() => {
+                    loginPage.style.display = 'none';
+                    dashboardContainer.style.display = 'flex';
+                    usernameInput.value = '';
+                    passwordInput.value = '';
+                    message.textContent = '';
+                }, 1000);
+            } else {
+                message.textContent = 'Username atau password salah. Silakan coba lagi.';
+                message.className = 'message error';
+            }
+        });
+
+        // Logout button
+        if (logoutButton) {
+            logoutButton.addEventListener('click', function(event) {
+                event.preventDefault();
+                dashboardContainer.style.display = 'none';
+                loginPage.style.display = 'flex';
+                sidebar.classList.remove('collapsed');
+                mainContent.classList.remove('full-width');
+            });
+        }
+        
+        // Sidebar toggle
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('collapsed');
+                mainContent.classList.toggle('full-width');
+            });
+        }
+
+      
+    });
+    // >>> Tambahan: buat tombol Beli otomatis di Menu Terlaris
+const menuItems = document.querySelectorAll('.menu-terlaris .item-list li');
+const ordersTableBody = document.querySelector('.new-orders tbody');
+let orderCounter = 4; // mulai dari #004 karena #001-003 sudah ada
+
+// Daftar harga fix
+const hargaMenu = {
+    "Rendang": 35000,
+    "Dendeng": 25000,
+    "Sate Kambing": 40000,
+    "Ayam Penyet Spesial": 30000,
+    "Gulai Ikan": 45000
+    
+
+
+};
+
+menuItems.forEach(item => {
+    const beliButton = document.createElement('button');
+    beliButton.classList.add('btn-beli');
+    beliButton.textContent = 'Beli';
+
+    item.appendChild(beliButton);
+
+    beliButton.addEventListener('click', () => {
+        const namaMenu = item.querySelector('h4').textContent;
+        const now = new Date();
+        const waktuPesanan = now.toISOString().slice(0, 16).replace('T', ' ');
+
+        // Ambil harga dari daftar
+        const harga = hargaMenu[namaMenu] || 20000; // default 20k kalau tidak terdaftar
+
+        // buat baris baru
+        const newRow = document.createElement('tr');newRow.innerHTML = `
+    <td data-label="No.">#${String(orderCounter).padStart(3, '0')}</td>
+    <td data-label="Nama Pelanggan">Pelanggan Online</td>
+    <td data-label="Waktu Pesanan">${waktuPesanan}</td>
+    <td data-label="Total" class="order-price">Rp. ${harga.toLocaleString('id-ID')}</td>
+    <td data-label="Status"><span class="status-badge status-pending">Menunggu</span></td>
+    <td data-label="Aksi" class="order-actions">
+        <button class="btn-action view" title="Lihat Detail"><i class="fas fa-eye"></i></button>
+        <button class="btn-action accept" title="Terima Pesanan"><i class="fas fa-check"></i></button>
+        <button class="btn-action reject" title="Tolak Pesanan"><i class="fas fa-times"></i></button>
+        <button class="btn-action delete" title="Hapus Pesanan"><i class="fas fa-trash"></i></button>
+    </td>
+`;
+        
+
+        ordersTableBody.prepend(newRow); // masukkan ke paling atas tabel
+        orderCounter++; // naikkan nomor order
+    });
+});
+// >>> Event delegation untuk tombol aksi di tabel pesanan
+ordersTableBody.addEventListener('click', (e) => {
+    if (e.target.closest('.btn-action')) {
+        const button = e.target.closest('.btn-action');
+        const row = button.closest('tr');
+        const statusCell = row.querySelector('td[data-label="Status"] span');
+
+        if (button.classList.contains('accept')) {
+            statusCell.textContent = 'Diterima';
+            statusCell.className = 'status-badge status-accepted';
+        } 
+        else if (button.classList.contains('reject')) {
+            statusCell.textContent = 'Ditolak';
+            statusCell.className = 'status-badge status-rejected';
+        } 
+        else if (button.classList.contains('view')) {
+            const namaMenu = row.querySelector('td[data-label="Total"]').textContent;
+            alert(`Detail pesanan:\n${row.querySelector('td[data-label="Nama Pelanggan"]').textContent}\n${namaMenu}`);
+        }
+        else if (button.classList.contains('delete')) {
+    if (confirm("Apakah Anda yakin ingin menghapus pesanan ini?")) {
+        row.remove();
+    }
+}
+    }
+});
+ordersTableBody.addEventListener('click', (e) => {
+    if (e.target.closest('.btn-action')) {
+        const button = e.target.closest('.btn-action');
+        const row = button.closest('tr');
+        const statusCell = row.querySelector('td[data-label="Status"] span');
+
+        if (button.classList.contains('accept')) {
+            statusCell.textContent = 'Diterima';
+            statusCell.className = 'status-badge status-accepted';
+
+            // === Buat struk ===
+            const noPesanan = row.querySelector('td[data-label="No."]').textContent;
+            const namaPelanggan = row.querySelector('td[data-label="Nama Pelanggan"]').textContent;
+            const waktu = row.querySelector('td[data-label="Waktu Pesanan"]').textContent;
+            const hargaText = row.querySelector('td[data-label="Total"]').textContent.replace(/[^\d]/g, '');
+            const harga = parseInt(hargaText);
+
+            const pajak = Math.round(harga * 0.10);
+            const totalBayar = harga + pajak;
+
+            const struk = `
+========== STRUK PEMBELIAN ==========
+Nomor Pesanan : ${noPesanan}
+Nama Pelanggan: ${namaPelanggan}
+Waktu Pesanan : ${waktu}
+------------------------------------
+Harga         : Rp. ${harga.toLocaleString('id-ID')}
+Pajak (10%)   : Rp. ${pajak.toLocaleString('id-ID')}
+TOTAL BAYAR   : Rp. ${totalBayar.toLocaleString('id-ID')}
+====================================
+Terima kasih telah berbelanja!
+            `;
+
+            alert(struk);
+        } 
+        else if (button.classList.contains('reject')) {
+            statusCell.textContent = 'Ditolak';
+            statusCell.className = 'status-badge status-rejected';
+        } 
+        else if (button.classList.contains('view')) {
+            const namaMenu = row.querySelector('td[data-label="Total"]').textContent;
+            alert(`Detail pesanan:\n${row.querySelector('td[data-label="Nama Pelanggan"]').textContent}\n${namaMenu}`);
+        }
+    }
+});
+
+
+</script>
+</body>
+</html>
